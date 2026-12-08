@@ -15,8 +15,7 @@ your user skills load as usual, so the competing skills are present. Every run's
 --out (default evals/routing/runs/<stamp>/<id>-<n>.jsonl), and --from re-grades a saved folder without running.
 
 From the stream: the skill fired when a Skill tool call names --skill (default phro-search:search); its mode is
-the first references/<mode>.md it read, else the mode of a "PLAN: <mode>;" line it wrote; a run that fired with
-neither is "search?" (check it by hand). A Skill call naming another skill is other:<name>.
+the first references/<mode>.md it read; a run that fired without one is "search?" (check it by hand). A Skill call naming another skill is other:<name>.
 
 Output, tab-separated:
   RUN <id> <n> <dig|...|search?|none|other:<skill>|error:<why>>[;error:<why>] <cost USD>
@@ -37,12 +36,11 @@ import argparse, csv, datetime, json, os, re, shlex, shutil, subprocess, sys, te
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODES = ("dig", "report", "pulse", "docs", "models", "watch")
+MODES = ("dig", "report", "scan", "pulse", "docs", "models", "watch")
 KINDS = ("in", "near", "out")
 COLUMNS = ["id", "kind", "expect", "lang", "prompt", "note"]
 TOOLS = "Skill,Read,Glob,Grep"
 REF = re.compile(r"skills[\\/]+search[\\/]+references[\\/]+(" + "|".join(MODES) + r")\.md$")
-PLAN = re.compile(r"(?m)^\s*PLAN: *(" + "|".join(MODES) + r")\s*;")
 IN_MIN, QUIET_MAX = 0.9, 0.1
 
 
@@ -71,9 +69,8 @@ def _name(inp):
 
 
 def parse_stream(lines, skill="phro-search:search"):
-    """What one stream-json run shows: fired, mode, via (read or plan), others, cost, error, listed."""
+    """What one stream-json run shows: fired, mode, via (read), others, cost, error, listed."""
     got = {"fired": False, "mode": None, "via": None, "others": [], "cost": None, "error": "no result event", "listed": None}
-    plan = None
     for line in lines:
         try:
             e = json.loads(line)
@@ -90,8 +87,6 @@ def parse_stream(lines, skill="phro-search:search"):
             for block in content if isinstance(content, list) else []:
                 if not isinstance(block, dict):
                     continue
-                if block.get("type") == "text" and plan is None and (m := PLAN.search(block.get("text") or "")):
-                    plan = m.group(1)
                 if block.get("type") != "tool_use":
                     continue
                 inp = block.get("input") if isinstance(block.get("input"), dict) else {}
@@ -107,10 +102,6 @@ def parse_stream(lines, skill="phro-search:search"):
         elif kind == "result":
             got["cost"] = float(e.get("total_cost_usd") or 0)
             got["error"] = (e.get("subtype") or "error") if e.get("is_error") else None
-            if plan is None and (m := PLAN.search(str(e.get("result") or ""))):
-                plan = m.group(1)
-    if got["fired"] and got["mode"] is None and plan:
-        got["mode"], got["via"] = plan, "plan"
     return got
 
 

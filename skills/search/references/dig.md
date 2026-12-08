@@ -11,7 +11,7 @@ Why each holds: `references/theory.md`.
 ## Before round 0
 
 - The confirmed brief heads `map.md` with 3 to 6 required claims (`references/intake.md`, section 7).
-- Plan line: "PLAN: dig; round 0 and up to 4 rounds, 2 searchers per round plus round 1's disconfirm searcher, a support reader per support pass; ceiling 11 searcher calls".
+- Budget: round 0 and up to 4 rounds, 2 searchers per round plus round 1's disconfirm searcher, a support reader per support pass; ceiling 11 searcher calls.
 
 ## Round 0: map
 
@@ -63,7 +63,7 @@ Never stop before round 1 is done, even when round 0 seems to cover every claim:
 
 Once a stop holds, run `chain.py cocited <topic_dir>`: the works and the links that the archived sources themselves cite most, each marked `in` or `missing`. It needs no field terms, so it also holds in a new field and in one without papers. Mark each row in the log as core (a baseline the sources compare against, a dataset or tool they use, a method they build on, or a number the required claims lean on), background (broad history, general related work) or out of scope, with a one-line reason; a missing core row goes to Next leads. Log "audit core: k of n" and "audit background: k of n" for the works and "links: k of n" for the LINK rows (k in the map) as the run's recall estimate; the core count is the one that matters. With fewer than 5 sources resolved, log "audit: too few sources" for the works instead.
 
-- Audit round: when 2 or more core rows are missing, run one more round on them, once, even after four rounds: download each and locate the required claims in them; send searchers for what a download cannot reach only while calls remain under the plan line's ceiling. Then audit again and log both counts.
+- Audit round: when 2 or more core rows are missing, run one more round on them, once, even after four rounds: download each and locate the required claims in them; send searchers for what a download cannot reach only while calls remain under the Budget line's ceiling. Then audit again and log both counts.
 - In a field with papers, `chain.py topic <confirmed terms>` (`--since <year>` for recent work) lists more leads. It is no recall estimate: its terms also match works outside the field.
 
 ## Evidence page

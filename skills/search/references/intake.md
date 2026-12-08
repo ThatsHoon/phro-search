@@ -22,7 +22,7 @@ Neutral questions for a visceral need ask about the situation, the gap and the u
 
 Cheap sources first; an inferred slot records what it was inferred from.
 - The conversation: goals, constraints, links and names (seeds), the words the user uses.
-- The open repo: manifests give languages, frameworks and versions. Send anything deeper to a subagent and keep asking the questions that do not depend on it.
+- The open repo, only when the working folder is a project (a README, CLAUDE.md or manifest at its root; never the home folder): what is being built, from the README, CLAUDE.md and the headings of recent docs; languages, frameworks and versions from the manifests. List the files read in the brief's `Context read` slot. Send anything deeper to a subagent and keep asking the questions that do not depend on it.
 - Related earlier topics (the Grep in SKILL.md intake step 1): a similar earlier brief turns its choices (deliverable, depth, source kinds, budget) into the recommended options, marked "as last time". Feedback that a brief missed ("too shallow", "wrong sense of the term") becomes a question or a default this time. Show anything learned this way; never apply it unseen.
 
 ## 3. Probe
@@ -35,13 +35,23 @@ Cheap sources first; an inferred slot records what it was inferred from.
 
 ## 4. Candidate briefs
 
+Users new to a field rarely ask what they need to know. Before the candidates, show two things drawn from the request, the harvest and the probe:
+
+```
+Real question: <what the user actually needs to find out, one sentence in their terms>
+Decision axes: <axis> = <value inferred from the request> (inferred); ... (3 to 5 axes a practitioner of the field would weigh)
+```
+
+- The real question is the use behind the words: "find meeting summary tools" may really ask "which pipeline can I run in-house that handles Korean speakers".
+- Axes are the field's own trade-offs (accuracy on the user's data, where it runs, license, latency, effort), each with its inferred value so the user only corrects. They become the comparison criteria of the run.
+
 ```
 A (recommended: <one reason>). <object in the field's terms>. Deliverable: <deliverable> (<mode>). Done when: <2 or 3 required claims or the done condition>.
 B. <a different object or deliverable>. Deliverable: ... Done when: ...
 C. Map the field first (dig round 0). Deliverable: a map of the field's terms, people and venues. Done when: the map names them and a sharper brief is drafted from it.
 ```
 
-- 2 or 3 readings that differ in object or deliverable, not in wording. Every candidate, C included, states its deliverable and done condition.
+- 2 or 3 readings that differ in what is researched and what is delivered, not in wording; for a build, the usual split is use an existing project as is, learn how others built it to build one's own (scan), and find which approach performs best (report). Every candidate, C included, states its deliverable and done condition.
 - With AskUserQuestion, one question whose options are the candidates, previews holding each mini brief; otherwise one question in the section 6 template, a candidate per option. The pick fills use, object, deliverable and done condition at once.
 
 Example, conscious: "Is there research on asking users good follow-up questions?"
@@ -65,7 +75,7 @@ Each slot is asked when its row says; within a round, SKILL.md intake step 5 ord
 | Audience | when it changes depth or register | you, your team, a decision maker | the user |
 | Done when | always; drafted by the system | These claims define done: change any? | the drafted claims |
 | Out of scope | when the situation shows known material | Skip what you already know: ...? | none |
-| Budget | stated in the plan line; asked only when the ceiling is high | rounds or agents and the ceiling | the mode's default |
+| Budget | the mode's Budget line, written into the brief; asked only when the ceiling is high | rounds or agents and the ceiling | the mode's default |
 
 Seeds and Hypothesis are harvested, not asked, unless they would change the plan: ask "Start from the link you mentioned?" only when a seed was vague, and "You expect X: should the run test that directly?" only when the user leans toward an answer. A hypothesis is tested, never assumed.
 
@@ -100,6 +110,9 @@ Stored as the first section of `map.md` (English), shown to the user in their la
 ## Brief
 Title: <title in the user's language>
 Use: <what the result feeds>
+Real question: <the restated question>
+Axes: <axis> = <value> (stated | inferred | picked), ...
+Context read: <files of the working folder read during the harvest>
 Object: <in the field's terms> (anchor terms: <terms that disambiguate>)
 Situation: <known, tried, ruled out>
 Seeds: <links, names, papers the search starts from>

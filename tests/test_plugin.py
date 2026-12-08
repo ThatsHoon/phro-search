@@ -4,7 +4,7 @@ from tests._load import ROOT
 SKILL = ROOT / "skills/search/SKILL.md"
 REFS = ROOT / "skills/search/references"
 SCRIPTS = ROOT / "scripts"
-MODES = ("dig", "report", "pulse", "docs", "models", "watch")
+MODES = ("dig", "report", "scan", "pulse", "docs", "models", "watch")
 KO = re.compile(r"[\U00001100-\U000011ff\U00003130-\U0000318f\U0000ac00-\U0000d7a3]")
 JA = re.compile(r"[\U00003040-\U000030ff\U000031f0-\U000031ff\U0000ff66-\U0000ff9f]")
 KO_JA = re.compile(r"[\U00001100-\U000011ff\U00003130-\U0000318f\U0000ac00-\U0000d7a3\U00003040-\U000030ff\U000031f0-\U000031ff\U0000ff66-\U0000ff9f]")
@@ -12,7 +12,7 @@ TELLS = re.compile(r"[\U00002013\U00002014\U00002600-\U000027bf\U00002b50\U0000f
 INVISIBLE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\U0000061c\U0000200b-\U0000200f\U0000202a-\U0000202e"
                        r"\U00002060-\U00002064\U00002066-\U00002069\U0000feff]")
 # Scripts run standalone, so they carry copies of shared code: (names, the original, scripts that must carry it).
-SHARED = ((("egress_terms", "_edge", "egress_hit"), "hooks/egress.py", {"chain.py", "fetch.py", "models.py", "pulse.py", "watch.py"}),
+SHARED = ((("egress_terms", "_edge", "egress_hit"), "hooks/egress.py", {"chain.py", "fetch.py", "models.py", "pulse.py", "repos.py", "watch.py"}),
           (("_CTRL", "_QUOTES", "clean"), "scripts/chain.py", set()),
           (("NAMES",), "scripts/pulse.py", {"check.py"}),
           (("OA_RANKS", "oa_kind", "oa_order"), "scripts/chain.py", {"fetch.py"}),
@@ -157,7 +157,7 @@ class PluginTest(unittest.TestCase):
         self.assertNotIn("measurements) when the question is contested", before)  # every choice, not only contested ones
         self.assertRegex(before, r"choice between options[^\n]*independent viewpoint")
         self.assertRegex(before, r"\| a choice between options on criteria \| 4 or 5")
-        self.assertIn('"PLAN: report; 5 researchers, up to 2 support readers, up to 15 verifier calls, up to 3 prose reader calls; ceiling 27 agent calls"', before)
+        self.assertIn("Budget: 5 researchers, up to 2 support readers, up to 15 verifier calls, up to 3 prose reader calls; ceiling 27 agent calls", before)
         write = re.search(r"^## Write\n(.*?)(?=^## Deliver)", report, re.M | re.S).group(1)
         for words in ("decision table", "When another option wins", "What would change this answer", "1 to 3",
                       "unknown", "unverified", "entities", "key questions", "landscape", "standards"):
@@ -201,17 +201,14 @@ class PluginTest(unittest.TestCase):
         for p in sorted(REFS.glob("*.md")):
             self.assertTrue(read(p).startswith("# "), p.name)
 
-    def test_plan_line_is_literal(self):
-        step = re.search(r"^4\. (.*)$", read(SKILL).split("## Routing", 1)[1], re.M).group(1)
-        self.assertIn("`PLAN: <mode>; <rounds, agents or steps>; ceiling <n> <calls>", step)
-        self.assertRegex(step, r"English whatever the user's language")
-        self.assertRegex(step, r"first line")
-        lines = [(name, line) for name, text in docs() for line in text.splitlines() if "Plan line" in line]
-        self.assertEqual(sorted(name for name, _ in lines), ["dig.md", "docs.md", "models.md", "pulse.md", "report.md"])
+    def test_budget_lines_and_no_plan_line(self):
+        lines = [(name, line) for name, text in docs() for line in text.splitlines() if re.match(r"(- )?Budget: .*ceiling \d", line)]
+        self.assertEqual(sorted(name for name, _ in lines), ["dig.md", "docs.md", "models.md", "pulse.md", "report.md", "scan.md"])
         for name, line in lines:
             with self.subTest(ref=name):
-                mode = name[:-3]
-                self.assertRegex(line, rf'Plan line: "PLAN: {mode}; [^";]+; ceiling \d+ [a-z ]+calls"')
+                self.assertRegex(line, r"Budget: [^;]+; ceiling \d+ [a-z ]+calls")
+        self.assertEqual([name for name, text in docs() if "PLAN:" in text or re.search(r"(?i)plan line", text)], [])
+        self.assertFalse((ROOT / "hooks/plan_line.py").exists())
 
     def test_default_scope_is_english(self):
         row = next(l for l in read(REFS / "intake.md").splitlines() if l.startswith("| Scope |"))
@@ -303,7 +300,7 @@ class PluginTest(unittest.TestCase):
 
     def test_agents_isolate_tools(self):
         want = {"web-gatherer": {"WebSearch", "WebFetch", "ToolSearch"}, "verifier": {"WebSearch", "WebFetch", "ToolSearch"},
-                "local-reader": {"Read", "Grep", "Glob"}}
+                "local-reader": {"Read", "Grep", "Glob"}, "repo-reader": {"Read", "Grep", "Glob"}}
         found = {}
         for path in sorted((ROOT / "agents").glob("*.md")):
             text = read(path)

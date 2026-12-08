@@ -6,7 +6,7 @@ Answer a technical question the open code depends on (an API's behavior, a spec 
 
 - Settle the library and its version from the repo: lockfiles and manifests first (`uv.lock`, `poetry.lock`, `requirements*.txt`, `package-lock.json`, `go.sum`, `Cargo.lock`), then the installed copy (`pip show <package>`, `node_modules/<package>/package.json`). Ask which library or version only when the repo does not settle it, with the candidates found as options.
 - Find where the repo keeps notes: a folder of research or decision notes (`docs/notes/`, `docs/research/`, `docs/adr/`, `notes/`), its file naming and its language. With none, the path `docs/research/<slug>.md` is a defaulted slot, so it goes through the gate before anything is written.
-- Plan line: "PLAN: docs; local reader and web gatherer, note at <path>; ceiling 2 agent calls"; with no installed copy, the web gatherer alone (ceiling 1).
+- Budget: local reader and web gatherer, note at <path>; ceiling 2 agent calls; with no installed copy, the web gatherer alone (ceiling 1).
 - The web gatherer's brief may name the library, its version and public APIs.
 
 ## Agents

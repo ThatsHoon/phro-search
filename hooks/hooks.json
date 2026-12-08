@@ -10,16 +10,6 @@
             "timeout": 30
           }
         ]
-      },
-      {
-        "matcher": "Agent|Task|WebSearch|WebFetch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/plan_line.sh\"",
-            "timeout": 30
-          }
-        ]
       }
     ]
   }

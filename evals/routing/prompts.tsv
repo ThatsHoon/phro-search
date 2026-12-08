@@ -9,6 +9,8 @@ report-en-2	in	report	en	Compare open-source vector databases for a 50M-vector p
 report-ko-1	in	report	ko	라즈베리파이 5에서 돌릴 오픈소스 OCR 엔진들 비교해서 보고서로 정리해줘.	T5.1 reconstructed
 report-ko-2	in	report	ko	사내 LLM 서빙 프레임워크로 vLLM, TGI, SGLang 중 뭘 쓸지 근거 확인해서 보고서로 정리해줘.	T5.1 reconstructed
 report-ko-3	in	report	ko	자율주행 지도 표준 현황(OpenDRIVE, NDS, Lanelet2)을 정리한 보고서 써줘.	T5.1 reconstructed; landscape report
+scan-en-1	in	scan	en	I want to build a self-hosted tool that turns meeting recordings into minutes. How have other people built this on GitHub, and how well do their projects work?	idea scan design 2026-12-08
+scan-ko-1	in	scan	ko	회의 녹음을 회의록으로 만드는 걸 직접 만들고 싶어. 비슷한 프로젝트들 GitHub에서 넓게 아이디어 조사해줘.	idea scan design 2026-12-08
 pulse-en-1	in	pulse	en	What have people been saying about uv, the Python package manager, in the last 14 days?	T5.3 pulse topic
 pulse-en-2	in	pulse	en	What did the community ship or argue about in AI agent tooling over the last 30 days?	T3.5 topic
 pulse-ko-1	in	pulse	ko	요즘 반응 어때? 소형 다국어 LLM 쪽으로 지난 30일.	T3.5 topic

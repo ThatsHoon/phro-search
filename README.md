@@ -1,6 +1,6 @@
 # phro-search
 
-A Claude Code plugin with one research skill. It first works out what you actually need, then picks how to research it: dig into an unfamiliar field down to the original sources, write a decision report whose central claims are checked, read what communities said and shipped in the last N days, answer a technical question from primary documentation, pick a backbone model from public leaderboards, or watch a topic's venues for new posts.
+A Claude Code plugin with one research skill. It first works out what you actually need, then picks how to research it: dig into an unfamiliar field down to the original sources, write a decision report whose central claims are checked, scan many GitHub repositories to see how others built what you want to build and how well it works, read what communities said and shipped in the last N days, answer a technical question from primary documentation, pick a backbone model from public leaderboards, or watch a topic's venues for new posts.
 
 Status: in development, not released. The design and the build plan are in `docs/plans/`.
 
@@ -20,6 +20,7 @@ claude plugin install phro-search@phro-search
 - poppler, for PDFs that are not on arXiv: `pdftotext` reads their text. arXiv papers are read from their HTML version and need nothing.
 - tesseract and `pdftoppm` (from poppler), for scanned PDFs with no text layer. Korean and Japanese OCR need tesseract's `kor` and `jpn` language data as well.
 - yt-dlp, for video captions and the pulse mode's YouTube lane.
+- For the scan mode, a GitHub token: `GH_TOKEN` or `GITHUB_TOKEN`, or the GitHub CLI logged in (`gh auth login`). It is sent to api.github.com only. Without one, scan still runs repository searches, at 10 a minute, but skips code search and the facts of awesome-list links.
 
 Without one of these tools, the run goes on: the script prints a `FAIL` line, or a skipped lane, with the install command for your system.
 

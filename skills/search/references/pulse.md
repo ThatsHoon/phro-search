@@ -50,7 +50,7 @@ Write `<topic>/pulse/plan.json` (each result keeps a copy, so a rerun may overwr
 - 1 to 4 subqueries, the first one the topic itself. `search_query` is keywords, with no dates and no meta words ("news", "update", "latest"). `ranking_query` says in words what an on-topic item is about. `weight`: 1.0 for the primary subquery, 0.6 to 0.8 secondary, 0.3 to 0.5 peripheral.
 - `freshness`: `strict` for breaking news, `balanced` by default, `evergreen` for slow fields where a month-old post still matters.
 
-Plan line: "PLAN: pulse; <lanes>, <N> days, up to 90 s, 2 or 3 web supplements; ceiling 0 agent calls".
+Budget: <lanes>, <N> days, up to 90 s, 2 or 3 web supplements; ceiling 0 agent calls.
 
 Run `pulse.py <topic_dir> --plan <topic_dir>/pulse/plan.json`. `--days N` overrides the plan's window; `--quick` and `--deep` cluster 15 or 60 items instead of 40. It prints a LANE line per lane, the clusters over the floor with their best items, the weak signals, then the result and evidence paths. Lane statuses:
 - `ok`; `no-results` (fetched, none on topic); `partial` (some requests failed);
@@ -58,7 +58,7 @@ Run `pulse.py <topic_dir> --plan <topic_dir>/pulse/plan.json`. `--days N` overri
 - `failed: <reason>`; `skipped` (no subreddits named, or yt-dlp missing).
 
 When a run misses the intent (a lane with no results from a long query, clusters about something else), fix the plan and run once more; the 90 s is per run. Hacker News, like Reddit, needs every word of a query: keep its `search_query` to two or three words. A cluster list is not the whole result: a known project that fell under the floor is still in the result's `items`.
-A pulse sees the window only, and GitHub's rows are the repositories pushed in it. "Which tools exist" asks for the established ones too: answer it with a report, or say in the brief that the list is the window's.
+A pulse sees the window only, and GitHub's rows are the repositories pushed in it. "Which tools exist" asks for the established ones too: answer it with a scan (a report when the options are already known), or say in the brief that the list is the window's.
 
 Exit 1 means no lane returned anything: say so, with each lane's reason, and stop.
 

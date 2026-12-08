@@ -1,7 +1,7 @@
 {
   "name": "phro-search",
-  "version": "0.7.3",
-  "description": "One research skill that first pins down what you need, then digs a field down to its original sources, writes verified reports, reads recent community signal, answers from primary docs, picks models from public leaderboards, or watches venues for new posts.",
+  "version": "0.8.0",
+  "description": "One research skill that first pins down what you need, then digs a field down to its original sources, writes verified reports, scans GitHub repositories for how others built something, reads recent community signal, answers from primary docs, picks models from public leaderboards, or watches venues for new posts.",
   "author": { "name": "thatshoon" },
   "homepage": "https://github.com/ThatsHoon/phro-search",
   "repository": "https://github.com/ThatsHoon/phro-search",

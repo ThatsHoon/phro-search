@@ -19,7 +19,7 @@ A decision-ready answer from many sources. Researchers gather findings with exac
 - Standing: `references/formats.md`. Set it for each central claim's source in the picks, before the support pass.
 - Checkpoint: show the subtopics and the decision criteria in one round before spawning. Skip it when the user's brief already named them or there is no user to answer; log the skip and why.
 - Log `research`, `archive`, `verify` and `write` sections in the round's shape of log.md (spawned, came back, fetched, decisions); `verify` adds `votes: <n> central claims; <s> survived, <r> refuted, <u> unverified; <m> missing votes`.
-- Plan line: "PLAN: report; 5 researchers, up to 2 support readers, up to 15 verifier calls, up to 3 prose reader calls; ceiling 27 agent calls", with the researcher count from the table and the ceiling 22 above it (it counts the researchers, at most 2 for a gap round, a support reader and one more for reworded claims, up to 3 verifiers for each of at most 5 central claims, and a prose reader before and after the fixes plus one resend). A deep run says up to 30 verifier calls and puts the ceiling 37 above.
+- Budget: 5 researchers, up to 2 support readers, up to 15 verifier calls, up to 3 prose reader calls; ceiling 27 agent calls, with the researcher count from the table and the ceiling 22 above it (it counts the researchers, at most 2 for a gap round, a support reader and one more for reworded claims, up to 3 verifiers for each of at most 5 central claims, and a prose reader before and after the fixes plus one resend). A deep run says up to 30 verifier calls and puts the ceiling 37 above.
 
 ## Research
 

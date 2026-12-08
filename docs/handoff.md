@@ -24,9 +24,9 @@ State on 2026-11-02, for the next session that continues this work.
 - Mode rules live in `skills/search/references/<mode>.md`.
   - `briefs.md` holds the agent briefs shared by modes and `formats.md` the shared file formats.
   - `theory.md` says why the rules exist and points at them.
-- `agents/` holds three agents, `web-gatherer`, `verifier` and `local-reader`. They are spawned as `phro-search:<name>`.
-- `hooks/` holds the egress guard (`egress.sh`, `egress.py`) and the plan line check (`plan_line.sh`, `plan_line.py`).
-- `scripts/` holds stdlib Python run as `python -I`: fetch, chain, report, watch, pulse, models, check.
+- `agents/` holds four agents, `web-gatherer`, `verifier`, `local-reader` and `repo-reader`. They are spawned as `phro-search:<name>`.
+- `hooks/` holds the egress guard (`egress.sh`, `egress.py`). The plan line and its hook were removed on 2026-12-08: in measured runs the model skipped the line before its first call, and the blocks cost budget and, in scan, the whole verification stage.
+- `scripts/` holds stdlib Python run as `python -I`: fetch, chain, report, watch, pulse, models, repos, check.
 - `dev/` holds maintainer tools: pdf_modes, agent_cost, routing, score_round0, replay_support, plant_verifiers, score_verifiers, feedback_gold.
 - `evals/` holds the routing prompts and the README on running the R1 evals.
 
@@ -38,7 +38,7 @@ State on 2026-11-02, for the next session that continues this work.
   - English only where the model reads.
   - No dashes, emoji or invisible characters in .md, .py and .json files.
   - Every command and flag the docs name must appear in the scripts' --help.
-  - Each mode's Plan line must be literal: `PLAN: <mode>; ...; ceiling <number> <...> calls`.
+  - Each mode's Budget line states its ceiling: `Budget: ...; ceiling <number> <...> calls`.
   - Copies of shared code must stay byte-identical across scripts:
     - `egress_terms`, `_edge`, `egress_hit` (from hooks/egress.py).
     - `clean`, `NAMES`, `OA_RANKS`, `oa_kind`, `oa_order`.
@@ -65,7 +65,6 @@ State on 2026-11-02, for the next session that continues this work.
   - One verifier per central claim; a refuted, low-confidence or missing reply gets two more. The word 정밀, deep or thorough keeps three from the start.
   - A default run takes 5 central claims and 20 in a view; a deep run 10 and 40, which report.py enforces.
   - `scripts/locate.py` replaces hand grep and hand-written claims.json and view.
-  - plan_line.py reads the transcript again for about 2 s before it blocks, since a plan line in the same message can arrive after its calls.
   - Risk: a claim can now survive on one vote, and the false-survival rate of a single verifier has not been measured. The planted verifier set (below) measures it: the FALSE line's "votes not refuting".
 - 0.6.0 routes verifiers on the source's standing (R6's amendment, 2026-11-04): open-post and unknown sources get two verifiers who read the results; reviewed sources get one who confirms the acceptance and names what is withheld. Only reviewed sources can now survive on one vote.
 

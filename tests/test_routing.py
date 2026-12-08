@@ -8,7 +8,7 @@ routing = load("dev/routing.py")
 
 SAMPLE = ROOT / "tests/fixtures/routing/dig-fired.jsonl"
 PROMPTS = ROOT / "evals/routing/prompts.tsv"
-MODES = ("dig", "report", "pulse", "docs", "models", "watch")
+MODES = ("dig", "report", "scan", "pulse", "docs", "models", "watch")
 
 
 def events():
@@ -52,14 +52,6 @@ class StreamTest(unittest.TestCase):
         got = routing.parse_stream(lines([events()[0], text("Yes, two writers cannot."), result(0.05)]))
         self.assertEqual(routing.outcome(got), "none")
         self.assertAlmostEqual(got["cost"], 0.05)
-
-    def test_mode_from_plan_line_when_no_mode_reference(self):
-        evs = [events()[0], tool_use("Skill", {"command": "/phro-search:search"}),
-               tool_use("Read", {"file_path": "C:\\Users\\u\\phro-search\\skills\\search\\references\\intake.md"}, 91),
-               text("PLAN: pulse; 5 lanes; ceiling 1 script calls"), result()]
-        got = routing.parse_stream(lines(evs))
-        self.assertEqual((got["fired"], got["mode"], got["via"]), (True, "pulse", "plan"))
-        self.assertEqual(routing.outcome(got), "pulse")
 
     def test_fired_without_mode(self):
         evs = [tool_use("Skill", {"skill": "phro-search:search"}), text("Which do you mean, A or B?"), result()]
